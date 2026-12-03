@@ -262,7 +262,7 @@ Look up the ICRS coordinates of `name` in [SIMBAD](https://simbad.u-strasbg.fr/s
 """
 function from_name(name)
     result = tap_query(
-        "https://simbad.u-strasbg.fr/simbad/sim-tap",
+        "https://simbad.cfa.harvard.edu/simbad/sim-tap",
         "SELECT ra, dec FROM basic JOIN ident ON oidref = oid WHERE id = '$name'",
     )
     isempty(result) && error("Could not resolve \"$name\" with SIMBAD")

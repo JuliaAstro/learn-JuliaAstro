@@ -12,24 +12,6 @@
 using Markdown
 using InteractiveUtils
 
-# ╔═╡ c4c69a9c-0269-4022-b7cb-2c04e35c3483
-begin
-    # Analysis
-    using LinearAlgebra: Diagonal
-    using Random: Xoshiro
-    using Turing: @model, NUTS, Normal, sample, summarystats, truncated
-
-    # Data handling and visualization
-    using DataFramesMeta: @select, DataFrame, dropmissing
-    using VirtualObservatory: VizierCatalog, table
-    using CairoMakie
-    using PairPlots: pairplot
-    using MathTeXEngine: set_texfont_family!, FontFamily
-    set_texfont_family!(FontFamily("TeXGyreHeros"))
-
-    using PlutoUI: TableOfContents
-end;
-
 # ╔═╡ d03f494f-4a91-4ff8-b5c6-cffafe540fcc
 md"""
 # Modeling 3: Bayesian model fitting
@@ -59,6 +41,24 @@ md"""
 ### Packages 📦
 """
 
+# ╔═╡ c4c69a9c-0269-4022-b7cb-2c04e35c3483
+begin
+    # Analysis
+    using LinearAlgebra: Diagonal
+    using Random: Xoshiro
+    using Turing: @model, NUTS, Normal, sample, summarystats, truncated
+
+    # Data handling and visualization
+    using DataFramesMeta: @select, DataFrame, dropmissing
+    using VirtualObservatory: VizierCatalog, table
+    using CairoMakie
+    using PairPlots: pairplot
+    using MathTeXEngine: set_texfont_family!, FontFamily
+    set_texfont_family!(FontFamily("TeXGyreHeros"))
+
+    using PlutoUI: TableOfContents
+end;
+
 # ╔═╡ e4d65ee5-d7d6-4970-a4bb-12b4df8823d6
 md"""
 ## Introduction
@@ -73,10 +73,13 @@ md"""
 ## Linear model
 
 Let's start with the Type II Cepheid catalog from [Bhardwaj et al. 2017](https://ui.adsabs.harvard.edu/abs/2017A%26A...605A.100B). As in Modeling 1, we use [VirtualObservatory.jl](https://github.com/JuliaAPlavin/VirtualObservatory.jl/tree/master) to download it from Vizier, and then select the periods and Ks-band magnitudes, along with their uncertainties:
+
+!!! note
+    CDS Strasbourg, which hosts VizieR, is currently offline following a [cybersecurity incident](https://cds.unistra.fr/), so we download the catalog from the [CfA Harvard mirror](https://vizier.cfa.harvard.edu/) by passing its `baseurl` to `VizierCatalog`.
 """
 
 # ╔═╡ 2c2faec3-6ddf-44f9-b83b-d3d7bebf3cfc
-catalog = VizierCatalog("J/A+A/605/A100"; unitful = false) |> table |> DataFrame |> dropmissing
+catalog = VizierCatalog("J/A+A/605/A100"; unitful = false, baseurl = "https://vizier.cfa.harvard.edu") |> table |> DataFrame |> dropmissing
 
 # ╔═╡ b4149e12-1658-41e6-9d8a-bd67d0250931
 df = @select catalog begin
@@ -301,6 +304,9 @@ Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Turing = "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
 VirtualObservatory = "d7ce213e-d3b9-4ed1-b00e-1146b7ac83e0"
 
+[sources]
+VirtualObservatory = {rev = "vizier/baseurl", url = "https://github.com/icweaver/VirtualObservatory.jl"}
+
 [compat]
 CairoMakie = "~0.15.17"
 DataFramesMeta = "~0.15.7"
@@ -317,7 +323,7 @@ PLUTO_MANIFEST_TOML_CONTENTS = """
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "c2ca24af5502eab33a702aeadd7c15100f2b9fb5"
+project_hash = "83973f3d98b7e75d626448a7f3add5120f98f470"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -3533,8 +3539,9 @@ version = "0.1.0"
 
 [[deps.VirtualObservatory]]
 deps = ["AccessorsExtra", "CSV", "CURL_jll", "DBInterface", "DataAPI", "DataPipes", "EzXML", "FlexiMaps", "HTTP", "SQLCollections", "SQLite", "Scratch", "StructArrays", "Tables", "URIs", "VOTables"]
-git-tree-sha1 = "58385a5250de7a105bc124890da4caa207bfca02"
-registries = "General"
+git-tree-sha1 = "0ad408bc9c5d45168fb95805d6e25f26953247e1"
+repo-rev = "vizier/baseurl"
+repo-url = "https://github.com/icweaver/VirtualObservatory.jl"
 uuid = "d7ce213e-d3b9-4ed1-b00e-1146b7ac83e0"
 version = "0.1.19"
 
