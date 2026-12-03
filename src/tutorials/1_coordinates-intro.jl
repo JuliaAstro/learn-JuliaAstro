@@ -105,10 +105,13 @@ For more information and examples on initializing these coordinate objects and p
 
 # ╔═╡ a8d6aff0-73e6-484a-8e1b-5e9633d43943
 md"""
-For the initializations demonstrated above, we assumed that we already had the coordinate component values ready. If you do not know the coordinate values and the object you are interested in is in [SIMBAD](https://simbad.u-strasbg.fr/simbad/), you can also automatically look up and load coordinate values from the name of the object. SkyCoords.jl does not ship a convenience function for this (yet!), but VirtualObservatory.jl ([docs](https://github.com/JuliaAPlavin/VirtualObservatory.jl)) makes rolling our own a one-query affair: SIMBAD exposes a Table Access Protocol (TAP) service — available in VirtualObservatory.jl as the built-in `:simbad` service — that we can query by object identifier ([more on SIMBAD TAP](https://simbad.cds.unistra.fr/simbad/sim-tap/)):
+For the initializations demonstrated above, we assumed that we already had the coordinate component values ready. If you do not know the coordinate values and the object you are interested in is in [SIMBAD](https://simbad.u-strasbg.fr/simbad/), you can also automatically look up and load coordinate values from the name of the object. SkyCoords.jl does not ship a convenience function for this (yet!), but VirtualObservatory.jl ([docs](https://github.com/JuliaAPlavin/VirtualObservatory.jl)) makes rolling our own a one-query affair: SIMBAD exposes a Table Access Protocol (TAP) service that we can query by object identifier, by passing the service URL to VirtualObservatory.jl's `TAPService` ([more on SIMBAD TAP](https://simbad.cds.unistra.fr/simbad/sim-tap/)):
 
 !!! todo
     Add a `from_name`-style lookup convenience function to SkyCoords.jl
+
+!!! note
+    CDS Strasbourg, which hosts SIMBAD, is currently offline following a [cybersecurity incident](https://cds.unistra.fr/), so we query the [CfA Harvard mirror](https://simbad.cfa.harvard.edu/simbad/) instead. Once CDS is back, VirtualObservatory.jl's built-in `TAPService(:simbad)` service will work again.
 """
 
 # ╔═╡ 81db32db-afb8-428b-8acf-b174b88fdcf9
@@ -119,7 +122,7 @@ Look up the ICRS coordinates of `name` in [SIMBAD](https://simbad.u-strasbg.fr/s
 """
 function from_name(name)
     result = execute(
-        TAPService(:simbad),
+        TAPService("https://simbad.cfa.harvard.edu/simbad/sim-tap"),
         "SELECT ra, dec FROM basic JOIN ident ON oidref = oid WHERE id = '$name'";
         unitful = false,
     )

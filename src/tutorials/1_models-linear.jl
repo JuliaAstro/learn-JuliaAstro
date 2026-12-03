@@ -12,35 +12,6 @@
 using Markdown
 using InteractiveUtils
 
-# ╔═╡ b944163c-02c4-4ace-a866-ae6e6f7115ef
-begin
-    # Some packages are pinned to development branches until AoG #710 is merged:
-    # https://github.com/MakieOrg/AlgebraOfGraphics.jl/pull/710
-
-    # Analysis
-    using StatsBase: coef, predict
-    using LinearAlgebra: Diagonal
-    using Random: Xoshiro
-    using GLM: Normal, @formula, glm, aweights
-    using Optimization: OptimizationProblem, OptimizationFunction, AutoForwardDiff, solve
-    using OptimizationOptimJL: NelderMead, BFGS
-    using ForwardDiff: ForwardDiff # AD backend for `AutoForwardDiff`
-
-    # Data handling and visualization
-    using DataFramesMeta: @select, @transform, DataFrame, Not, disallowmissing, dropmissing
-    using VirtualObservatory: VizierCatalog, table
-    using CairoMakie
-    using AlgebraOfGraphics: aog_theme, data, linear, draw, mapping, visual
-    using MathTeXEngine: set_texfont_family!, FontFamily
-    set_texfont_family!(FontFamily("TeXGyreHeros"))
-end;
-
-# ╔═╡ 727a8e8f-a1cf-4c0d-909c-a351d132b8ea
-using GLM: fweights
-
-# ╔═╡ b880641e-5101-4857-a5bf-558482ca1b21
-using PlutoUI: TableOfContents
-
 # ╔═╡ ec1a7344-e375-4847-b4f7-765a53c066d0
 md"""
 # Modeling 1: Make a quick linear model fit
@@ -76,15 +47,41 @@ md"""
 ### Packages 📦
 """
 
+# ╔═╡ b944163c-02c4-4ace-a866-ae6e6f7115ef
+begin
+    # Some packages are pinned to development branches until AoG #710 is merged:
+    # https://github.com/MakieOrg/AlgebraOfGraphics.jl/pull/710
+
+    # Analysis
+    using StatsBase: coef, predict
+    using LinearAlgebra: Diagonal
+    using Random: Xoshiro
+    using GLM: Normal, @formula, glm, aweights
+    using Optimization: OptimizationProblem, OptimizationFunction, AutoForwardDiff, solve
+    using OptimizationOptimJL: NelderMead, BFGS
+    using ForwardDiff: ForwardDiff # AD backend for `AutoForwardDiff`
+
+    # Data handling and visualization
+    using DataFramesMeta: @select, @transform, DataFrame, Not, disallowmissing, dropmissing
+    using VirtualObservatory: VizierCatalog, table
+    using CairoMakie
+    using AlgebraOfGraphics: aog_theme, data, linear, draw, mapping, visual
+    using MathTeXEngine: set_texfont_family!, FontFamily
+    set_texfont_family!(FontFamily("TeXGyreHeros"))
+end;
+
 # ╔═╡ 6096dc80-a434-4f1a-9af5-40fbbf897d05
 md"""
 ## Data
 
 We are going to start with a linear fit to real data. The data comes from the paper [Bhardwaj et al. 2017](https://ui.adsabs.harvard.edu/abs/2017A%26A...605A.100B). This is a catalog of Type II Cepheids, which is a type of variable stars that pulsate with a period between 1 and 50 days. In this part of the tutorial, we are going to measure the Cepheids Period-Luminosity relation using astropy.modeling. This relation states that if a star has a longer period, the luminosity we measure is higher. We use [VirtualObservatory.jl](https://github.com/JuliaAPlavin/VirtualObservatory.jl/tree/master) to download this data from Vizier:
+
+!!! note
+    CDS Strasbourg, which hosts VizieR, is currently offline following a [cybersecurity incident](https://cds.unistra.fr/), so we download the catalog from the [CfA Harvard mirror](https://vizier.cfa.harvard.edu/) by passing its `baseurl` to `VizierCatalog`.
 """
 
 # ╔═╡ 002fa353-906a-4e3c-bd8e-12d681417240
-catalog = VizierCatalog("J/A+A/605/A100"; unitful = false) |> table |> DataFrame |> dropmissing
+catalog = VizierCatalog("J/A+A/605/A100"; unitful = false, baseurl = "https://vizier.cfa.harvard.edu") |> table |> DataFrame |> dropmissing
 
 # ╔═╡ b406eba1-cac7-4d19-854d-f2b2c0eda33f
 names(catalog) # List all columns names
@@ -270,6 +267,9 @@ fit_glm = let w = inv.(df_glm.Ks_err .^ 2)
     # Normalize the inverse-variance weights to sum to n (same as the AoG cell)
     glm(@formula(Ks ~ log_P), df_glm, Normal(); wts = aweights(w .* (length(w) / sum(w))))
 end
+
+# ╔═╡ 727a8e8f-a1cf-4c0d-909c-a351d132b8ea
+using GLM: fweights
 
 # ╔═╡ 816426f9-0511-4dde-9ec4-7c9ccb212a45
 md"""
@@ -559,6 +559,9 @@ md"""
 # ╔═╡ 7cb7ae25-79c2-4138-aa50-fdc27615245b
 TableOfContents(; depth = 4)
 
+# ╔═╡ b880641e-5101-4857-a5bf-558482ca1b21
+using PlutoUI: TableOfContents
+
 # ╔═╡ 00000000-0000-0000-0000-000000000001
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
@@ -578,6 +581,7 @@ VirtualObservatory = "d7ce213e-d3b9-4ed1-b00e-1146b7ac83e0"
 
 [sources]
 AlgebraOfGraphics = {rev = "glm", url = "https://github.com/icweaver/AlgebraOfGraphics.jl"}
+VirtualObservatory = {rev = "vizier/baseurl", url = "https://github.com/icweaver/VirtualObservatory.jl"}
 
 [compat]
 AlgebraOfGraphics = "~0.13.2"
@@ -599,7 +603,7 @@ PLUTO_MANIFEST_TOML_CONTENTS = """
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "ae902111a6484985ef86c4ddb55880c4c48db53f"
+project_hash = "a89b94b80beedcc45cbddd0f5887a659b6b34be9"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -3421,8 +3425,9 @@ version = "0.1.0"
 
 [[deps.VirtualObservatory]]
 deps = ["AccessorsExtra", "CSV", "CURL_jll", "DBInterface", "DataAPI", "DataPipes", "EzXML", "FlexiMaps", "HTTP", "SQLCollections", "SQLite", "Scratch", "StructArrays", "Tables", "URIs", "VOTables"]
-git-tree-sha1 = "58385a5250de7a105bc124890da4caa207bfca02"
-registries = "General"
+git-tree-sha1 = "0ad408bc9c5d45168fb95805d6e25f26953247e1"
+repo-rev = "vizier/baseurl"
+repo-url = "https://github.com/icweaver/VirtualObservatory.jl"
 uuid = "d7ce213e-d3b9-4ed1-b00e-1146b7ac83e0"
 version = "0.1.19"
 

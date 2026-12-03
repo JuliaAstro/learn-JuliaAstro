@@ -248,7 +248,7 @@ See here for more <https://simbad.cds.unistra.fr/simbad/sim-tap/>
 
 # ╔═╡ a439386d-2b9b-44e8-9c41-cb2ec787024e
 phot_simbad = execute(
-    TAPService("https://simbad.u-strasbg.fr/simbad/sim-tap/"),
+    TAPService("https://simbad.cfa.harvard.edu/simbad/sim-tap"),
     """
     select U, B, V from allfluxes
     join ident using(oidref)

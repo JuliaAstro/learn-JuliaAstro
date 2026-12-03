@@ -391,7 +391,7 @@ In the astropy version, ESASky resolves the name "SMC" to a position for us. Her
 smc = only(
     eachrow(
         tap_query(
-            "https://simbad.u-strasbg.fr/simbad/sim-tap",
+            "https://simbad.cfa.harvard.edu/simbad/sim-tap",
             "SELECT ra, dec FROM basic JOIN ident ON oidref = oid WHERE id = 'SMC'",
         )
     )
