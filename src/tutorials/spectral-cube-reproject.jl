@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.0.4
+# v1.1.0
 
 #> [frontmatter]
 #> tags = ["spectroscopy", "radio astronomy", "query", "units", "images", "stairs", "colorbars"]
@@ -638,7 +638,7 @@ Reproject = "d1dcc2e6-806e-11e9-2897-3f99785db2ae"
 AstroImages = {rev = "reproject", url = "https://github.com/JuliaAstro/AstroImages.jl"}
 CairoMakie = {rev = "ff/breaking-0.25", subdir = "CairoMakie", url = "https://github.com/MakieOrg/Makie.jl"}
 ComputePipeline = {rev = "ff/breaking-0.25", subdir = "ComputePipeline", url = "https://github.com/MakieOrg/Makie.jl"}
-FITSFiles = {rev = "hdu-size", url = "https://github.com/JuliaAstro/FITSFiles.jl/"}
+FITSFiles = {rev = "main", url = "https://github.com/JuliaAstro/FITSFiles.jl/"}
 FITSWCS = {rev = "main", url = "https://github.com/JuliaAstro/FITSWCS.jl/"}
 Makie = {rev = "ff/breaking-0.25", subdir = "Makie", url = "https://github.com/MakieOrg/Makie.jl"}
 Reproject = {rev = "fits-wcs", url = "https://github.com/JuliaAstro/Reproject.jl/"}
@@ -648,7 +648,7 @@ AstroImages = "~0.6.0"
 CairoMakie = "~0.16.0"
 ComputePipeline = "~0.2.0"
 DynamicQuantities = "~1.13.0"
-FITSFiles = "~0.4.0"
+FITSFiles = "0.3,~0.4.0"
 FITSWCS = "~0.1.0"
 ImageFiltering = "~0.7.12"
 Interpolations = "~0.16.3"
@@ -662,9 +662,9 @@ Reproject = "~0.4.0"
 PLUTO_MANIFEST_TOML_CONTENTS = """
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.13.2"
+julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "d7e8c37959ad75b7a74fab6acfeb39acebff053c"
+project_hash = "09bea84edac1c5c6ea20b276975621268b5e0648"
 
 [[deps.AbstractFFTs]]
 deps = ["LinearAlgebra"]
@@ -1290,7 +1290,7 @@ version = "3.3.12+0"
 [[deps.FITSFiles]]
 deps = ["CodecZlib", "Printf", "Unitful", "UnitfulAngles", "UnitfulAstro", "UnitfulAtomic"]
 git-tree-sha1 = "68e710b310233c43c9bd220895e495d00dc8eb57"
-repo-rev = "hdu-size"
+repo-rev = "main"
 repo-url = "https://github.com/JuliaAstro/FITSFiles.jl/"
 uuid = "358a0a88-3548-4ad6-b652-8bdbf64af8e5"
 version = "0.4.0"
@@ -2029,7 +2029,7 @@ version = "0.3.4"
 
 [[deps.MozillaCACerts_jll]]
 uuid = "14a3606d-f60d-562e-9121-12d972cd8159"
-version = "2026.8.13"
+version = "2026.11.5"
 
 [[deps.MuladdMacro]]
 deps = ["PrecompileTools"]
@@ -2082,7 +2082,7 @@ version = "0.3.34+0"
 [[deps.OpenBLAS_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "4536629a-c528-5b80-bd46-f80d51c5b363"
-version = "0.3.30+0"
+version = "0.3.30+1"
 
 [[deps.OpenEXR]]
 deps = ["Colors", "FileIO", "OpenEXR_jll"]
@@ -2131,7 +2131,7 @@ version = "2.0.3"
 [[deps.PCRE2_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "efcefdf7-47ab-520b-bdef-62a2eaa19f15"
-version = "10.46.0+0"
+version = "10.47.0+0"
 
 [[deps.PDMats]]
 deps = ["LinearAlgebra", "SparseArrays", "SuiteSparse"]
@@ -2947,7 +2947,7 @@ version = "2023.1.0+0"
 [[deps.p7zip_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "3f19e933-33d8-53b3-aaab-bd5110c3b7a0"
-version = "17.8.3+0"
+version = "17.8.5+0"
 
 [registries.General]
 url = "https://github.com/JuliaRegistries/General.git"

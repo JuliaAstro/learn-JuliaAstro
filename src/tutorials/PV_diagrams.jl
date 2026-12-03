@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.0.4
+# v1.1.0
 
 #> [frontmatter]
 #> tags = ["spectroscopy", "radio astronomy", "coordinates", "FITS", "units", "images", "heatmaps", "colorbars"]
@@ -142,6 +142,9 @@ md"""
 We can then extract the PV diagram with the `extract_pv` function, specifying the separation between points in pixels that we would like to sample by passing the `spacing` keyword:
 """
 
+# ╔═╡ a1b785c7-daa4-47a8-a062-a4aa8bf4acb2
+pvdiagram = extract_pv(cube, path; spacing = 1)
+
 # ╔═╡ 8c9358f3-be8e-49e3-b031-4fd04dcb289d
 md"""
 and plot it. pvdiagram is a plain (offset ``\times`` velocity) matrix, so we plot it against offset and velocity axes built from the cube's WCS:
@@ -150,10 +153,36 @@ and plot it. pvdiagram is a plain (offset ``\times`` velocity) matrix, so we plo
     Upstream this
 """
 
+# ╔═╡ 2d2e1bf5-5a91-4142-9a96-361db70e2b88
+let
+    velocities = [pixel_to_world(cube, [1, 1, k])[3] for k in axes(pvdiagram, 2)] # m/s
+    offsets = (axes(pvdiagram, 1) .- 0.5) .* abs(cube["CDELT2"]) # deg, for spacing = 1 pixel
+
+    fig = Figure()
+    ax = Axis(fig[1, 1], ylabel = "velocity [m/s]", xlabel = "offset [°]")
+    hm = heatmap!(ax, offsets, velocities, pvdiagram, colormap = :viridis)
+    Colorbar(fig[1, 2], hm, label = "Brightness temperature [K]")
+    fig
+end
+
 # ╔═╡ a8c1bc08-78fb-486b-9b38-246e54ecf2b9
 md"""
 Changing units to the more commonly used km/s and more readable arcminutes can be done with [DynamicQuantities.jl](https://github.com/JuliaPhysics/DynamicQuantities.jl), by attaching units to each axis and stripping them off again in the units we want to display:
 """
+
+# ╔═╡ a92ecb45-1dfb-48d8-819e-670d343e7db4
+let
+    velocities = [
+        pixel_to_world(cube, [1, 1, k])[3] for k in axes(pvdiagram, 2)
+    ] * u"m/s"
+    offsets = (axes(pvdiagram, 1) .- 0.5) .* abs(cube["CDELT2"]) * u"deg"
+
+    fig = Figure()
+    ax = Axis(fig[1, 1], ylabel = "Velocity", xlabel = "Offset")
+    hm = heatmap!(ax, offsets .|> us"arcmin", velocities .|> us"km/s", pvdiagram, colormap = :viridis)
+    Colorbar(fig[1, 2], hm, label = "Brightness temperature [K]")
+    fig
+end
 
 # ╔═╡ 619c1f68-e5a7-409f-ac69-d8a09082ba41
 md"""
@@ -193,6 +222,9 @@ function pvfigure(path, pvdiagram; spacing = 1, aspect = nothing)
 
     return fig
 end
+
+# ╔═╡ ec25be6f-6037-47f3-8a71-e06d2710ecaf
+pvfigure(path, pvdiagram)
 
 # ╔═╡ bf5a0a11-8332-4d1d-a3df-a9e8b395d520
 md"""
@@ -254,15 +286,28 @@ md"""
 and pass them to `extract_pv` like before:
 """
 
+# ╔═╡ 7314d89b-7f63-4db4-a263-f47d98b9d6f8
+pvdiagram2 = extract_pv(cube, skypath_pixels)
+
 # ╔═╡ 8bfb5636-301a-410e-a335-44a433a3d1d0
 md"""
 Putting it all together again:
 """
 
+# ╔═╡ 8032f5d1-ed0b-4e1c-b0c8-02da7b86a2de
+pvfigure(skypath_pixels, pvdiagram2)
+
 # ╔═╡ 0518e78f-3e8c-43bc-b571-7507d25b0866
 md"""
 We can also change the aspect ratio of the PV diagram. `Figure(size = ...)` controls the overall figure size, and the `aspect` attribute of the PV diagram's `Axis` controls its shape. For example, we can apply a square aspect with proper colorbar spacing with the following:
 """
+
+# ╔═╡ 47e84d41-df7e-481b-8953-e52ba92bbb8e
+let
+    fig = pvfigure(skypath_pixels, pvdiagram2; aspect = AxisAspect(1))
+    colsize!(fig.layout, 2, Aspect(1, 1))
+    fig
+end
 
 # ╔═╡ c8d91b03-964f-4c26-9799-df4f3c668e99
 md"""
@@ -348,26 +393,26 @@ md"""
             - implotview(pv) draws WCS-labelled offset/velocity axes.
             - save("pv.fits", pv) writes a valid FITS file through io.jl.
         - Sky-coordinate paths fit here too: accept world-coordinate tuples and convert them with the existing `world_to_pixel(img, ...)`. That avoids a SkyCoords dependency; SkyCoords users pass rad2deg.(lonlat(c))
-    
+
     1. Interpolation: ext/AstroImagesInterpolationsExt.jl (new)
         - Follow the pattern the package already uses for Makie (implot) and, on the reproject branch, Reproject
         (ext/AstroImagesReprojectExt.jl):
         - Declare `function pvslice end` in core.
-    
+
     1. `src/wcs-grid.jl`: a small fix needed for nice PV plots
         - `isangular` treats any axis with `CUNIT = 'deg'` as angular.
         - So `wcslabels` would label an OFFSET axis in degrees-minutes-seconds, like a declination.
         - Fix: use sexagesimal labels only for celestial `CTYPEs`, and give `OFFSET` plain decimal (or arcmin) ticks.
         - Optionally teach `ctype_label` to print "Offset".
-    
+
     1. Docs: `docs/src/manual/spec.md` § "Position–Velocity Slices"
         - That section currently shows only the straight cut `HIcube[Y = 45]`.
         - Add an "Along an arbitrary path" subsection there.
-    
+
     1. Tests: new `test/pv.jl` that checks for
         - A linear-ramp cube, where bilinear sampling is exact.
         - A path running along a row `(Y = k)`, which must reproduce the existing `cube[Y = k]` slice.
-    
+
     1. Later: width averaging
         - `ext/AstroImagesPhotometryExt.jl` (new), wrapping Photometry.jl's rotated `RectangularAperture` for `pvslice(...; width)`.
     "\"\"))
@@ -401,51 +446,6 @@ begin
         itp = extrapolate(interpolate(parent(cube), (BSpline(Linear()), BSpline(Linear()), NoInterp())), NaN)
         return [itp(x, y, k) for (x, y) in zip(xs, ys), k in axes(parent(cube), 3)]
     end
-end
-
-# ╔═╡ a1b785c7-daa4-47a8-a062-a4aa8bf4acb2
-pvdiagram = extract_pv(cube, path; spacing = 1)
-
-# ╔═╡ 2d2e1bf5-5a91-4142-9a96-361db70e2b88
-let
-    velocities = [pixel_to_world(cube, [1, 1, k])[3] for k in axes(pvdiagram, 2)] # m/s
-    offsets = (axes(pvdiagram, 1) .- 0.5) .* abs(cube["CDELT2"]) # deg, for spacing = 1 pixel
-
-    fig = Figure()
-    ax = Axis(fig[1, 1], ylabel = "velocity [m/s]", xlabel = "offset [°]")
-    hm = heatmap!(ax, offsets, velocities, pvdiagram, colormap = :viridis)
-    Colorbar(fig[1, 2], hm, label = "Brightness temperature [K]")
-    fig
-end
-
-# ╔═╡ a92ecb45-1dfb-48d8-819e-670d343e7db4
-let
-    velocities = [
-        pixel_to_world(cube, [1, 1, k])[3] for k in axes(pvdiagram, 2)
-    ] * u"m/s"
-    offsets = (axes(pvdiagram, 1) .- 0.5) .* abs(cube["CDELT2"]) * u"deg"
-
-    fig = Figure()
-    ax = Axis(fig[1, 1], ylabel = "Velocity", xlabel = "Offset")
-    hm = heatmap!(ax, offsets .|> us"arcmin", velocities .|> us"km/s", pvdiagram, colormap = :viridis)
-    Colorbar(fig[1, 2], hm, label = "Brightness temperature [K]")
-    fig
-end
-
-# ╔═╡ ec25be6f-6037-47f3-8a71-e06d2710ecaf
-pvfigure(path, pvdiagram)
-
-# ╔═╡ 7314d89b-7f63-4db4-a263-f47d98b9d6f8
-pvdiagram2 = extract_pv(cube, skypath_pixels)
-
-# ╔═╡ 8032f5d1-ed0b-4e1c-b0c8-02da7b86a2de
-pvfigure(skypath_pixels, pvdiagram2)
-
-# ╔═╡ 47e84d41-df7e-481b-8953-e52ba92bbb8e
-let
-    fig = pvfigure(skypath_pixels, pvdiagram2; aspect = AxisAspect(1))
-    colsize!(fig.layout, 2, Aspect(1, 1))
-    fig
 end
 
 # ╔═╡ 00000000-0000-0000-0000-000000000001
@@ -485,7 +485,7 @@ SkyCoords = "~2.0.0"
 PLUTO_MANIFEST_TOML_CONTENTS = """
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.13.2"
+julia_version = "1.13.4"
 manifest_format = "2.1"
 project_hash = "d0fe46664faab81d1af6fd027040dc59d1399a90"
 
@@ -1025,7 +1025,7 @@ version = "0.3.1"
 [[deps.FITSFiles]]
 deps = ["CodecZlib", "Printf", "Unitful", "UnitfulAngles", "UnitfulAstro", "UnitfulAtomic"]
 git-tree-sha1 = "68e710b310233c43c9bd220895e495d00dc8eb57"
-repo-rev = "hdu-size"
+repo-rev = "main"
 repo-url = "https://github.com/JuliaAstro/FITSFiles.jl"
 uuid = "358a0a88-3548-4ad6-b652-8bdbf64af8e5"
 version = "0.4.0"
@@ -1732,7 +1732,7 @@ version = "0.3.4"
 
 [[deps.MozillaCACerts_jll]]
 uuid = "14a3606d-f60d-562e-9121-12d972cd8159"
-version = "2026.8.13"
+version = "2026.11.5"
 
 [[deps.MuladdMacro]]
 deps = ["PrecompileTools"]
@@ -1785,7 +1785,7 @@ version = "0.3.34+0"
 [[deps.OpenBLAS_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "4536629a-c528-5b80-bd46-f80d51c5b363"
-version = "0.3.30+0"
+version = "0.3.30+1"
 
 [[deps.OpenEXR]]
 deps = ["Colors", "FileIO", "OpenEXR_jll"]
@@ -1834,7 +1834,7 @@ version = "2.0.3"
 [[deps.PCRE2_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "efcefdf7-47ab-520b-bdef-62a2eaa19f15"
-version = "10.46.0+0"
+version = "10.47.0+0"
 
 [[deps.PDMats]]
 deps = ["LinearAlgebra", "SparseArrays", "SuiteSparse"]
@@ -2595,7 +2595,7 @@ version = "1.70.0+0"
 [[deps.p7zip_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "3f19e933-33d8-53b3-aaab-bd5110c3b7a0"
-version = "17.8.3+0"
+version = "17.8.5+0"
 
 [registries.General]
 url = "https://github.com/JuliaRegistries/General.git"
