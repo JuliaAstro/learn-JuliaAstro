@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.0.4
+# v1.1.0
 
 #> [frontmatter]
 #> tags = ["file I/O", "FITS", "images", "contours", "line plots", "colorbars", "data cubes", "radio astronomy", "WCS"]
@@ -488,10 +488,16 @@ This is a gzip-compressed FITS file with several HDUs: the `image` itself, follo
     Replace `load_spire_map` once FITSFiles.jl can read SPIRE map files directly. It currently errors on their nonstandard `HIERARCH  key.…` header cards, and on their processing history tables.
 """
 
+# ╔═╡ 73859e33-f129-46f0-95c5-51f87e0d1852
+herschel = load_spire_map(herschel_file);
+
 # ╔═╡ e19ab554-7f48-4b21-996b-846af3eb66df
 md"""
 Its header holds the WCS information, this time in equatorial coordinates (RA and Dec):
 """
+
+# ╔═╡ 8d3300b1-3c33-4bab-aa52-4239c59b911c
+header(herschel)
 
 # ╔═╡ 0f8f9c6a-59a6-4470-b523-7232981188e4
 md"""
@@ -499,6 +505,18 @@ md"""
 
 Just like for our HI maps, `implotview` labels the axes using the WCS information in the header. We use a logarithmic stretch (`logstretch`) to bring out the fainter emission:
 """
+
+# ╔═╡ 27e787ed-387e-475a-a10e-4fbd98bb2e2a
+herschel_label = "Herschel 350 μm ($(strip(herschel["BUNIT"])))"
+
+# ╔═╡ 9b3619fc-9e9a-4934-a87d-1b3ed25af5fd
+implotview(
+    herschel;
+    cmap = :viridis,
+    clims = (2, 50),
+    stretch = logstretch,
+    colorbar_label = herschel_label,
+)
 
 # ╔═╡ 26370aef-5c5b-4fd7-98db-89f4365c96ac
 md"""
@@ -590,88 +608,6 @@ md"""
 Passing the same `world_transform` of the Herschel image view to both plots then puts them in the right place:
 """
 
-# ╔═╡ eea69306-6861-49ab-81d2-6a9406200e08
-md"""
-## Reprojecting to match image resolutions
-
-Reprojection transforms image data from one map projection and resolution to another. A simple use of it is to scale down (or up) the resolution of an image artificially. This could be a useful step if you are trying to get emission line ratios, or directly compare the intensity or flux from a tracer to that of another tracer in the same physical point of the sky.
-
-From our previous images, we can see that the IR Herschel image has a higher spatial resolution than that of the HI data cube. We can look into this more by comparing their pixel sizes (in degrees) from their headers:
-"""
-
-# ╔═╡ a0f018b6-ba79-4345-ac21-8a7be9fbb90a
-hi_column_density["CDELT1"], hi_column_density["CDELT2"] # HI resolution (dx, dy)
-
-# ╔═╡ 90a34557-df49-4883-87f1-1354851c3f63
-md"""
-As we can see, the IR pixels are more than 50 times smaller. [Reproject.jl](https://github.com/JuliaAstro/Reproject.jl) can transform an image into a new projection, given the WCS information to transform into. Since we want to match our resolutions, we can just "steal" the WCS information of our HI maps. Like `reproject_interp` in the [reproject](https://reproject.readthedocs.io/) Python package used by the astropy version of this tutorial, Reproject.jl's `reproject` function evaluates the input image at the center of each output pixel by interpolation.
-
-An `AstroImage` keeps track of where a slice or sub-region of a larger image comes from, so we can pass our HI column density map directly, even though it is a 2D slice of a sub-cube of the HI cube. Along with the reprojected image, `reproject` returns a footprint marking the pixels that fall within the Herschel image:
-"""
-
-# ╔═╡ b5a1b186-3cb8-48f2-a7a2-449af70c723d
-md"""
-`rescaled_herschel` shares the header of our HI maps, so it behaves just like them, now with a degraded resolution and in Galactic rather than equatorial coordinates. In particular, we can overlay the HI maps with regular Makie plotting functions, without any transformations:
-"""
-
-# ╔═╡ 5aa12cf4-9c6b-4c62-a14b-cf2a734dd40b
-md"""
-### Challenge
-
-The real power of reprojection is in actually changing the map projection used to display the data. This is done by creating a WCS that contains a different projection type, such as `CTYPE = ["RA---CAR", "DEC--CAR"]`, as opposed to `["RA---TAN", "DEC--TAN"]`.
-
-Use FITSWCS.jl to create a new WCS in a different map projection (see [Working with Celestial Coordinates in WCS 1](/tutorials/wcs-coords/) for how to build one), and reproject the Herschel image onto it with `reproject` to see how distortions in the image change.
-"""
-
-# ╔═╡ c65018aa-e30a-4727-ad4e-b853a1479a40
-md"""
-# Notebook setup 🔧
-"""
-
-# ╔═╡ 89e8f2a6-9d3b-44b8-8805-91daa24124c3
-TableOfContents(; depth = 4)
-
-# ╔═╡ cc4ba913-ded0-4f71-9171-19bdb9ecf256
-"""
-    load_spire_map(path)
-
-Load the `image` HDU of the gzip-compressed Herschel SPIRE map at `path` as an `AstroImage`.
-
-FITSFiles.jl cannot parse the nonstandard `HIERARCH  key.…` header cards in these files yet, so we first turn them into `COMMENT` cards. We also stop reading after the image HDU, which skips the processing history tables that follow it.
-"""
-function load_spire_map(path)
-    bytes = transcode(GzipDecompressor, read(path))
-
-    # Header cards are 80 bytes long and aligned to the start of the file
-    for i in 1:80:(length(bytes) - 79)
-        if view(bytes, i:(i + 13)) == codeunits("HIERARCH  key.")
-            bytes[i:(i + 7)] .= codeunits("COMMENT ")
-        end
-    end
-
-    io = IOBuffer(bytes)
-    read(io, HDU) # Primary HDU (header only)
-    return AstroImage(read(io, HDU)) # Image HDU
-end
-
-# ╔═╡ 73859e33-f129-46f0-95c5-51f87e0d1852
-herschel = load_spire_map(herschel_file);
-
-# ╔═╡ 8d3300b1-3c33-4bab-aa52-4239c59b911c
-header(herschel)
-
-# ╔═╡ 27e787ed-387e-475a-a10e-4fbd98bb2e2a
-herschel_label = "Herschel 350 μm ($(strip(herschel["BUNIT"])))"
-
-# ╔═╡ 9b3619fc-9e9a-4934-a87d-1b3ed25af5fd
-implotview(
-    herschel;
-    cmap = :viridis,
-    clims = (2, 50),
-    stretch = logstretch,
-    colorbar_label = herschel_label,
-)
-
 # ╔═╡ 5dacd0b9-a6ab-47e6-8864-c7744c0f5915
 let
     fig, iv = implotview(
@@ -721,11 +657,35 @@ let
     fig
 end
 
+# ╔═╡ eea69306-6861-49ab-81d2-6a9406200e08
+md"""
+## Reprojecting to match image resolutions
+
+Reprojection transforms image data from one map projection and resolution to another. A simple use of it is to scale down (or up) the resolution of an image artificially. This could be a useful step if you are trying to get emission line ratios, or directly compare the intensity or flux from a tracer to that of another tracer in the same physical point of the sky.
+
+From our previous images, we can see that the IR Herschel image has a higher spatial resolution than that of the HI data cube. We can look into this more by comparing their pixel sizes (in degrees) from their headers:
+"""
+
 # ╔═╡ edd0a5bc-2b77-45e5-b645-7fe64439b69b
 herschel["CDELT1"], herschel["CDELT2"] # IR resolution (dx, dy)
 
+# ╔═╡ a0f018b6-ba79-4345-ac21-8a7be9fbb90a
+hi_column_density["CDELT1"], hi_column_density["CDELT2"] # HI resolution (dx, dy)
+
+# ╔═╡ 90a34557-df49-4883-87f1-1354851c3f63
+md"""
+As we can see, the IR pixels are more than 50 times smaller. [Reproject.jl](https://github.com/JuliaAstro/Reproject.jl) can transform an image into a new projection, given the WCS information to transform into. Since we want to match our resolutions, we can just "steal" the WCS information of our HI maps. Like `reproject_interp` in the [reproject](https://reproject.readthedocs.io/) Python package used by the astropy version of this tutorial, Reproject.jl's `reproject` function evaluates the input image at the center of each output pixel by interpolation.
+
+An `AstroImage` keeps track of where a slice or sub-region of a larger image comes from, so we can pass our HI column density map directly, even though it is a 2D slice of a sub-cube of the HI cube. Along with the reprojected image, `reproject` returns a footprint marking the pixels that fall within the Herschel image:
+"""
+
 # ╔═╡ 448f8ef2-a435-4a34-9bb6-fdd37d8bdb95
 rescaled_herschel, herschel_footprint = reproject(herschel, hi_column_density);
+
+# ╔═╡ b5a1b186-3cb8-48f2-a7a2-449af70c723d
+md"""
+`rescaled_herschel` shares the header of our HI maps, so it behaves just like them, now with a degraded resolution and in Galactic rather than equatorial coordinates. In particular, we can overlay the HI maps with regular Makie plotting functions, without any transformations:
+"""
 
 # ╔═╡ 4c79397f-5380-4662-84c9-d0657f0ead97
 let
@@ -760,6 +720,46 @@ let
     fig
 end
 
+# ╔═╡ 5aa12cf4-9c6b-4c62-a14b-cf2a734dd40b
+md"""
+### Challenge
+
+The real power of reprojection is in actually changing the map projection used to display the data. This is done by creating a WCS that contains a different projection type, such as `CTYPE = ["RA---CAR", "DEC--CAR"]`, as opposed to `["RA---TAN", "DEC--TAN"]`.
+
+Use FITSWCS.jl to create a new WCS in a different map projection (see [Working with Celestial Coordinates in WCS 1](/tutorials/wcs-coords/) for how to build one), and reproject the Herschel image onto it with `reproject` to see how distortions in the image change.
+"""
+
+# ╔═╡ c65018aa-e30a-4727-ad4e-b853a1479a40
+md"""
+# Notebook setup 🔧
+"""
+
+# ╔═╡ 89e8f2a6-9d3b-44b8-8805-91daa24124c3
+TableOfContents(; depth = 4)
+
+# ╔═╡ cc4ba913-ded0-4f71-9171-19bdb9ecf256
+"""
+    load_spire_map(path)
+
+Load the `image` HDU of the gzip-compressed Herschel SPIRE map at `path` as an `AstroImage`.
+
+FITSFiles.jl cannot parse the nonstandard `HIERARCH  key.…` header cards in these files yet, so we first turn them into `COMMENT` cards. We also stop reading after the image HDU, which skips the processing history tables that follow it.
+"""
+function load_spire_map(path)
+    bytes = transcode(GzipDecompressor, read(path))
+
+    # Header cards are 80 bytes long and aligned to the start of the file
+    for i in 1:80:(length(bytes) - 79)
+        if view(bytes, i:(i + 13)) == codeunits("HIERARCH  key.")
+            bytes[i:(i + 7)] .= codeunits("COMMENT ")
+        end
+    end
+
+    io = IOBuffer(bytes)
+    read(io, HDU) # Primary HDU (header only)
+    return AstroImage(read(io, HDU)) # Image HDU
+end
+
 # ╔═╡ 00000000-0000-0000-0000-000000000001
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
@@ -789,7 +789,7 @@ CairoMakie = {rev = "ff/breaking-0.25", subdir = "CairoMakie", url = "https://gi
 ComputePipeline = {rev = "ff/breaking-0.25", subdir = "ComputePipeline", url = "https://github.com/MakieOrg/Makie.jl"}
 DimensionalData = {rev = "compat-makie-0.25", url = "https://github.com/icweaver/DimensionalData.jl"}
 DustExtinction = {rev = "makie-v0.25", url = "https://github.com/JuliaAstro/DustExtinction.jl"}
-FITSFiles = {rev = "hdu-size", url = "https://github.com/JuliaAstro/FITSFiles.jl"}
+FITSFiles = {rev = "main", url = "https://github.com/JuliaAstro/FITSFiles.jl"}
 FITSWCS = {rev = "main", url = "https://github.com/JuliaAstro/FITSWCS.jl"}
 Makie = {rev = "ff/breaking-0.25", subdir = "Makie", url = "https://github.com/MakieOrg/Makie.jl"}
 Reproject = {rev = "fits-wcs", url = "https://github.com/JuliaAstro/Reproject.jl"}
@@ -806,7 +806,7 @@ Contour = "~0.6.3"
 DataFrames = "~1.8.2"
 DimensionalData = "~0.30.3"
 DustExtinction = "~0.11.7"
-FITSFiles = "~0.4.0"
+FITSFiles = "0.3.2,0.4"
 FITSWCS = "~0.1.0"
 Makie = "~0.25.0"
 PlutoUI = "~0.7.83"
@@ -820,9 +820,9 @@ URIs = "~1.7.2"
 PLUTO_MANIFEST_TOML_CONTENTS = """
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.13.2"
+julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "8458d15226a22e4e08040c3398ff0d566982cce6"
+project_hash = "add9bf8f39e8de7ca68f317b6d31a61b7f6d0f9d"
 
 [[deps.AbstractFFTs]]
 deps = ["LinearAlgebra"]
@@ -1476,7 +1476,7 @@ version = "0.3.1"
 [[deps.FITSFiles]]
 deps = ["CodecZlib", "Printf", "Unitful", "UnitfulAngles", "UnitfulAstro", "UnitfulAtomic"]
 git-tree-sha1 = "68e710b310233c43c9bd220895e495d00dc8eb57"
-repo-rev = "hdu-size"
+repo-rev = "main"
 repo-url = "https://github.com/JuliaAstro/FITSFiles.jl"
 uuid = "358a0a88-3548-4ad6-b652-8bdbf64af8e5"
 version = "0.4.0"
@@ -2263,7 +2263,7 @@ version = "0.3.4"
 
 [[deps.MozillaCACerts_jll]]
 uuid = "14a3606d-f60d-562e-9121-12d972cd8159"
-version = "2026.8.13"
+version = "2026.11.5"
 
 [[deps.MuladdMacro]]
 deps = ["PrecompileTools"]
@@ -2316,7 +2316,7 @@ version = "0.3.34+0"
 [[deps.OpenBLAS_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "4536629a-c528-5b80-bd46-f80d51c5b363"
-version = "0.3.30+0"
+version = "0.3.30+1"
 
 [[deps.OpenEXR]]
 deps = ["Colors", "FileIO", "OpenEXR_jll"]
@@ -2365,7 +2365,7 @@ version = "2.0.3"
 [[deps.PCRE2_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "efcefdf7-47ab-520b-bdef-62a2eaa19f15"
-version = "10.46.0+0"
+version = "10.47.0+0"
 
 [[deps.PDMats]]
 deps = ["LinearAlgebra", "SparseArrays", "SuiteSparse"]
@@ -3206,7 +3206,7 @@ version = "1.70.0+0"
 [[deps.p7zip_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "3f19e933-33d8-53b3-aaab-bd5110c3b7a0"
-version = "17.8.3+0"
+version = "17.8.5+0"
 
 [registries.General]
 url = "https://github.com/JuliaRegistries/General.git"
