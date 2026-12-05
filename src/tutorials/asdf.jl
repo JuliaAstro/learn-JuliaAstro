@@ -59,13 +59,13 @@ md"""
 """
 
 # ╔═╡ 3711d189-47f3-44d5-bf5d-d0886bb93ed1
-url = "https://github.com/JuliaAstro/ASDF.jl/blob/main/test/data/asdf-1.6.0/scalars.asdf?raw=true"
+url = "https://github.com/JuliaAstro/ASDF.jl/blob/main/test/data/asdf-1.6.0/scalars.asdf?raw=true";
 
 # ╔═╡ 81007f0c-85d1-462d-b753-1d4619a6c9ae
 fname = download(url)
 
 # ╔═╡ b69dd6af-448e-4a71-aad2-3c2053c45843
-af = (load ∘ download)(url)
+af = load(fname)
 
 # ╔═╡ 95dbe901-b4d4-4226-8087-8300639753b8
 md"""
