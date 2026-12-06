@@ -191,7 +191,8 @@ Running this query requires an internet connection, so we have included the resu
 tmass_table = let
     f = joinpath(@__DIR__, "data", "2MASS_results.csv")
     if !isfile(f)
-        CSV.write(f, DataFrame(execute(TAPService(:vizier), tmass_query; unitful = false)))
+        query_result = execute(TAPService(:vizier), tmass_query; unitful = false)
+        CSV.write(f, DataFrame(query_result))
     end
     CSV.read(f, DataFrame)
 end
