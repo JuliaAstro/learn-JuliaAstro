@@ -235,10 +235,10 @@ end
 md"""
 ## 4. Blackbody spectra and stellar luminosity density
 
-The `blackbody` function returns spectral radiance ``B(\lambda, T)``. The stellar luminosity density is:
+The `blackbody` function returns spectral radiance ``B(λ, T)``. The stellar luminosity density is:
 
 ```math
-L_\lambda(\lambda, T) = 4\pi^2 R^2 B(\lambda, T)
+L_λ(λ, T) = 4π^2 R^2 B(λ, T)
 ```
 """
 
@@ -309,8 +309,8 @@ md"""
 Finally, for a source at redshift ``z``, the observed flux density is:
 
 ```math
-F_\lambda^\text{obs}(\lambda_\text{obs}, z) =
-    \frac{L_\lambda(\lambda_\text{rest})}{(1 + z) 4\pi d_L^2(z)}
+F_λ^\text{obs}(λ_\text{obs}, z) =
+    \frac{L_λ(λ_\text{rest})}{(1 + z) 4π d_L^2(z)}
 ```
 """
 

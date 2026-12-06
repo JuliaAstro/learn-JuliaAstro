@@ -147,7 +147,7 @@ pvdiagram = extract_pv(cube, path; spacing = 1)
 
 # ╔═╡ 8c9358f3-be8e-49e3-b031-4fd04dcb289d
 md"""
-and plot it. pvdiagram is a plain (offset ``\times`` velocity) matrix, so we plot it against offset and velocity axes built from the cube's WCS:
+and plot it. pvdiagram is a plain (offset × velocity) matrix, so we plot it against offset and velocity axes built from the cube's WCS:
 
 !!! todo
     Upstream this
@@ -386,7 +386,7 @@ md"""
         - API: `pvslice(cube, path; spacing = 1)`
         - returns an AstroImage with a PV header, not a bare matrix. The
         header would carry:
-        - `CTYPE1 = 'OFFSET'` and `CDELT1 = spacing` `\times` pixel scale.
+        - `CTYPE1 = 'OFFSET'` and `CDELT1 = spacing` `×` pixel scale.
         - The cube's spectral axis keywords moved to axis 2 (CTYPE3/CRVAL3/CDELT3/CRPIX3/CUNIT3 become …2, plus SPECSYS).
         - That needs the header and WCS code already in core: header, copyheader, world_to_pixel, and the parent-pixel handling in `src/wcs.jl`.
         - What this then gives us here:

@@ -288,7 +288,7 @@ moment_0 = dropdims(sum(slab; dims = Z); dims = Z) .* dv # K km/s
 
 # ╔═╡ 563f208e-1977-43c7-8dd6-6c2ba771eb2c
 md"""
-For the first moment, we weight each channel by its velocity. Reshaping the velocities into a ``1 \times 1 \times n_s`` array lines them up with the spectral axis, so that broadcasting multiplies each channel by its own velocity:
+For the first moment, we weight each channel by its velocity. Reshaping the velocities into a ``1 × 1 × n_s`` array lines them up with the spectral axis, so that broadcasting multiplies each channel by its own velocity:
 """
 
 # ╔═╡ e4b42310-e09a-4bf7-895f-ba900f868f80
@@ -299,7 +299,7 @@ end
 
 # ╔═╡ 113a38d1-a114-4b0e-9311-a62e7fbd1068
 md"""
-Assuming that the HI is optically thin, the zeroth moment converts directly to a column density, ``N_\mathrm{HI} = 1.82 \times 10^{18} \, \mathrm{cm^{-2}} \, (\mathrm{K \, km \, s^{-1}})^{-1} \, M_0``:
+Assuming that the HI is optically thin, the zeroth moment converts directly to a column density, ``N_\mathrm{HI} = 1.82 × 10^{18} \, \mathrm{cm^{-2}} \, (\mathrm{K \, km \, s^{-1}})^{-1} \, M_0``:
 """
 
 # ╔═╡ 94bb0060-6e86-4162-badf-ec6986cd2607

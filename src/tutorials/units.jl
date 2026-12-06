@@ -400,9 +400,9 @@ where ``T_\text{B}`` is the brightness temperature, and the constants ``C`` and 
 
 ```math
 \begin{align*}
-C &= 3.0 \times {10}^{14}\ \mathrm{K^{-1}\, cm^{-2}\, km^{-1}\, s}
-    \left(\frac{\nu}{\nu_{13}}\right)^2 \frac{A_{13}}{A} \\
-B &= \frac{h\nu}{k_\text{B} T}
+C &= 3.0 × {10}^{14}\ \mathrm{K^{-1}\, cm^{-2}\, km^{-1}\, s}
+    \left(\frac{ν}{ν_{13}}\right)^2 \frac{A_{13}}{A} \\
+B &= \frac{hν}{k_\text{B} T}
 \end{align*}
 ```
 
@@ -763,12 +763,12 @@ Let's assume that we've mapped the inner part of a molecular cloud in the ``J = 
 
 # ╔═╡ b86a31df-9de1-4e27-8ca7-ce7f3d2576fa
 md"""
-We'll generate a synthetic dataset, assuming the cloud follows a Gaussian distribution in each of RA, Dec, and velocity. We start by creating a 100×100×300 array, such that the first coordinate is right ascension, the second is declination, and the third is velocity. In this data cube, the cloud is positioned at the center, with ``\sigma`` and the center in each dimension shown below:
+We'll generate a synthetic dataset, assuming the cloud follows a Gaussian distribution in each of RA, Dec, and velocity. We start by creating a 100×100×300 array, such that the first coordinate is right ascension, the second is declination, and the third is velocity. In this data cube, the cloud is positioned at the center, with ``σ`` and the center in each dimension shown below:
 """ |> side_by_side
 
 # ╔═╡ e13cbda5-ddd4-491e-bf2a-d6ed24d2bdbd
 md"""
-Note in particular that the ``\sigma`` for RA and Dec have different units from the center, but we are able to automatically handle the relevant conversions before computing the exponential:
+Note in particular that the ``σ`` for RA and Dec have different units from the center, but we are able to automatically handle the relevant conversions before computing the exponential:
 """ |> side_by_side
 
 # ╔═╡ 00b9d37f-ce7b-4491-b1df-f0963f2598a8
@@ -796,7 +796,7 @@ We can plot the 2D quantity using Makie's `heatmap` function:
 
 # ╔═╡ 3a3328d5-31de-4deb-bff7-d25c1fcbc4ef
 md"""
-Here we have given an expression for ``C`` scaled to the values for ``\mathrm{C}^{13}\mathrm{O}`` (``\nu_{13}`` and ``A_{13}``). In order to use this relation for ``\mathrm{C}^{18}\mathrm{O}``, we need to rescale the frequencies ``\nu`` and the Einstein coefficients (``A``). Lastly, ``C`` is in funny mixed units, but that's okay. We'll be able to do our unit handling in the usual way.
+Here we have given an expression for ``C`` scaled to the values for ``\mathrm{C}^{13}\mathrm{O}`` (``ν_{13}`` and ``A_{13}``). In order to use this relation for ``\mathrm{C}^{18}\mathrm{O}``, we need to rescale the frequencies ``ν`` and the Einstein coefficients (``A``). Lastly, ``C`` is in funny mixed units, but that's okay. We'll be able to do our unit handling in the usual way.
 
 First, we look up the wavelength for these emission lines and store them as quantities:
 """ |> side_by_side

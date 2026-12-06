@@ -466,7 +466,7 @@ end
 # ╔═╡ 385fe317-74d9-4ed6-819e-a76e012e918f
 md"""
 !!! todo
-    AstroImages.jl has a `polquiver` recipe for this kind of plot, but it draws each segment along the ``(Q, U)`` vector, i.e., at twice the polarization angle ``\psi = \frac{1}{2}\arctan(U / Q)``, and starts it at the block instead of centering it on the block. Once that is fixed upstream, we could use `polquiver!` here instead.
+    AstroImages.jl has a `polquiver` recipe for this kind of plot, but it draws each segment along the ``(Q, U)`` vector, i.e., at twice the polarization angle ``ψ = \frac{1}{2}\arctan(U / Q)``, and starts it at the block instead of centering it on the block. Once that is fixed upstream, we could use `polquiver!` here instead.
 """
 
 # ╔═╡ 8e4d50d5-b081-4fc4-a320-6a0370456c1d
@@ -487,7 +487,7 @@ The intensity of the data is given in unit of Jy/arcsec². Observational data us
 # ╔═╡ 68fc55cb-0c1f-4be7-90b7-f1e5dba71638
 md"""
 !!! todo
-    DynamicQuantities.jl has no `beam` unit or beam-area equivalency like astropy's [`beam_angular_area`](https://docs.astropy.org/en/stable/units/equivalencies.html), so for now this conversion is done by hand: a Gaussian beam with standard deviation ``\sigma`` covers a solid angle of ``2\pi\sigma^2``. `spectral-cube-reproject.jl` also hand-rolls beam math. Where should a shared version live?
+    DynamicQuantities.jl has no `beam` unit or beam-area equivalency like astropy's [`beam_angular_area`](https://docs.astropy.org/en/stable/units/equivalencies.html), so for now this conversion is done by hand: a Gaussian beam with standard deviation ``σ`` covers a solid angle of ``2πσ^2``. `spectral-cube-reproject.jl` also hand-rolls beam math. Where should a shared version live?
 """
 
 # ╔═╡ 303886dd-2072-4fce-847d-44c927dded66
