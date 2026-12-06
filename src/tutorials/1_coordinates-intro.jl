@@ -303,7 +303,7 @@ ngc188_center_3d = cartesian(ngc188_center).vec * 1.96e3 .* pc .|> us"Constants.
 
 # ╔═╡ 1229bdcb-e8b2-4d1f-ba38-79852c75413d
 md"""
-With the table of *Gaia* data we retrieved above for stars around NGC 188, `ngc188_table`, we also have parallax measurements for each star. For a precisely-measured parallax ``\varpi``, the distance ``d`` to a star can be obtained approximately as ``d \approx 1/\varpi``. This only really works if the parallax error is small relative to the parallax ([see discussion in this paper](https://arxiv.org/abs/1507.02105)), so if we want to use these parallaxes to get distances we first have to filter out stars that have low signal-to-noise parallaxes. Some sources in our table have no parallax measurement at all (the *Gaia* archive returns an empty value, which CSV.jl reads in as `missing`), so we drop those rows first:
+With the table of *Gaia* data we retrieved above for stars around NGC 188, `ngc188_table`, we also have parallax measurements for each star. For a precisely-measured parallax ``ϖ``, the distance ``d`` to a star can be obtained approximately as ``d ≈ 1/ϖ``. This only really works if the parallax error is small relative to the parallax ([see discussion in this paper](https://arxiv.org/abs/1507.02105)), so if we want to use these parallaxes to get distances we first have to filter out stars that have low signal-to-noise parallaxes. Some sources in our table have no parallax measurement at all (the *Gaia* archive returns an empty value, which CSV.jl reads in as `missing`), so we drop those rows first:
 """
 
 # ╔═╡ d1fd3e52-af06-4e4d-8581-b16d0e646626
@@ -319,7 +319,7 @@ nrow(ngc188_table_3d)
 md"""
 The above selection keeps stars that have a ~10-sigma parallax measurement, but this is an arbitrary selection threshold that you may want to tune or remove in your own use cases. This selection removed over half of the stars in our original table, but for the remaining stars we can be confident that converting the parallax measurements to distances is mostly safe.
 
-astropy provides a specialized `Distance` class for handling common transformations of different distance representations. In Julia, this is just a short function away: the catalog of stars we queried from *Gaia* contains parallax information in milliarcsecond units, and a parallax ``\varpi`` in milliarcseconds corresponds to a distance ``d = 1000 / \varpi`` in parsecs:
+astropy provides a specialized `Distance` class for handling common transformations of different distance representations. In Julia, this is just a short function away: the catalog of stars we queried from *Gaia* contains parallax information in milliarcsecond units, and a parallax ``ϖ`` in milliarcseconds corresponds to a distance ``d = 1000 / ϖ`` in parsecs:
 """
 
 # ╔═╡ d74b9c88-ba7b-42bd-a6c9-cfb8d3e2fc3b

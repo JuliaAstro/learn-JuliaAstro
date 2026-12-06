@@ -124,7 +124,7 @@ A fair bit happened here. In the above line, AoG.jl:
 
 While this is convenient for quick visualization to see that there indeed appears to be a linear relationshiop between the log period of the pulsation period and luminosity (inverse relation to observed magnitude), we really would like to take special care with our statistical analysis.
 
-For example, we would like to weight our fit by the uncertainty in our magnitude measurements, `Ks_err`. It is also important to note that their is a difference between frequency weights, which this package uses by default, and analytic weights, which go like the inverse variance of our measurements ``\left(1 / \sigma_i^2\right)``, where ``\sigma_i \equiv `` `Ks_err` for our purposes. This will also impact how our confidence interval is calculated.
+For example, we would like to weight our fit by the uncertainty in our magnitude measurements, `Ks_err`. It is also important to note that their is a difference between frequency weights, which this package uses by default, and analytic weights, which go like the inverse variance of our measurements ``\left(1 / σ_i^2\right)``, where ``σ_i ≡ `` `Ks_err` for our purposes. This will also impact how our confidence interval is calculated.
 
 Let's apply these requirements, and also update the styling of our plot a bit:
 """
@@ -215,12 +215,12 @@ At its core, we are essentially solving the following [linear algebra equation](
 
 ```math
 \mathbf{
-    \left( X^\textsf{T} W X \right) \boldsymbol{\hat\beta} =
+    \left( X^\textsf{T} W X \right) \boldsymbol{\hat{β}} =
     X^\textsf{T} W y\
 }\ ,
 ```
 
-where ``\mathbf X`` is our design matrix, ``\mathbf W`` our weight matrix, and ``\boldsymbol{\hat\beta}`` our parameter vector (i.e., the y-intercept and slope of the line we would like to fit). Julia has a very powerful [matrix division operator (`\`)](https://docs.julialang.org/en/v1/stdlib/LinearAlgebra/#Base.:\\-Tuple{AbstractMatrix,%20AbstractVecOrMat}) built right into the language, which we can use to solve this equation for ``\boldsymbol{\hat\beta}``:
+where ``\mathbf X`` is our design matrix, ``\mathbf W`` our weight matrix, and ``\boldsymbol{\hat{β}}`` our parameter vector (i.e., the y-intercept and slope of the line we would like to fit). Julia has a very powerful [matrix division operator (`\`)](https://docs.julialang.org/en/v1/stdlib/LinearAlgebra/#Base.:\\-Tuple{AbstractMatrix,%20AbstractVecOrMat}) built right into the language, which we can use to solve this equation for ``\boldsymbol{\hat{β}}``:
 """
 
 # ╔═╡ bd068a95-2945-4eeb-b2e9-869c03f79e99
@@ -307,7 +307,7 @@ Ks_pred, Ks_lower, Ks_upper = eachcol(predict(fit_glm, df_glm[!, [:log_P]]; inte
 
 # ╔═╡ d03883f3-b488-4176-bb5f-d69dcb9fad77
 md"""
-Note that `Ks_pred` is the same as computing ``y = \hat β_1 + \hatβ_2x`` ourselves:
+Note that `Ks_pred` is the same as computing ``y = \hat β_1 + \hat β_2x`` ourselves:
 """
 
 # ╔═╡ 7d4b3251-1ce1-43a6-933f-928dd3bf281a
@@ -443,10 +443,10 @@ md"""
 Even though a parabola is not a straight line, a polynomial like
 
 ```math
-y = \beta_1 + \beta_2 x + \beta_3 x^2
+y = β_1 + β_2 x + β_3 x^2
 ```
 
-is still a _linear model_ because it is linear in its parameters, ``\boldsymbol\beta``. This means that we can use the same machinery from before by just adding an ``x^2`` column to our design matrix:
+is still a _linear model_ because it is linear in its parameters, ``\boldsymbol β``. This means that we can use the same machinery from before by just adding an ``x^2`` column to our design matrix:
 """
 
 # ╔═╡ 10735196-8043-4a1f-ba95-a793f87a6f92

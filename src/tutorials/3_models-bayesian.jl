@@ -104,7 +104,7 @@ W = Diagonal(1 ./ df.Ks_err .^ 2) # Weight matrix
 
 # ╔═╡ 163e5ee9-ee91-4b4c-8ab9-74f8048e6fbd
 md"""
-If our measurement uncertainties accounted for all of the scatter around this line, the reduced ``\chi^2`` would be close to 1:
+If our measurement uncertainties accounted for all of the scatter around this line, the reduced ``χ^2`` would be close to 1:
 """
 
 # ╔═╡ f012fa3f-6314-46cf-91c6-7d5b6e13446d
@@ -112,10 +112,10 @@ If our measurement uncertainties accounted for all of the scatter around this li
 
 # ╔═╡ 66756a16-8d51-4dcd-916d-9187fe9d4790
 md"""
-It is much larger than 1, so our measurement uncertainties alone underestimate the scatter around our line. This is not too surprising, since the period-luminosity relation has some intrinsic spread of its own. We can account for this by adding an intrinsic scatter parameter to our model, ``\sigma_\text{int}``, which adds in quadrature to our measurement uncertainties, ``\sigma_i``:
+It is much larger than 1, so our measurement uncertainties alone underestimate the scatter around our line. This is not too surprising, since the period-luminosity relation has some intrinsic spread of its own. We can account for this by adding an intrinsic scatter parameter to our model, ``σ_\text{int}``, which adds in quadrature to our measurement uncertainties, ``σ_i``:
 
 ```math
-K_{s, i} \sim \mathcal{N}\left(b + m \log_{10} P_i,\ \sqrt{\sigma_i^2 + \sigma_\text{int}^2}\right)\ .
+K_{s, i} \sim \mathcal{N}\left(b + m \log_{10} P_i,\ \sqrt{σ_i^2 + σ_\text{int}^2}\right)\ .
 ```
 """
 
@@ -212,7 +212,7 @@ end
 
 # ╔═╡ 746cec83-3057-47b4-87bb-eb25a5db9135
 md"""
-We also define the same quadratic model, ``y = \beta_1 + \beta_2 x + \beta_3 x^2``:
+We also define the same quadratic model, ``y = β_1 + β_2 x + β_3 x^2``:
 """
 
 # ╔═╡ 68c3f123-ba2b-41c2-9101-63e4611b37a2
@@ -220,7 +220,7 @@ We also define the same quadratic model, ``y = \beta_1 + \beta_2 x + \beta_3 x^2
 
 # ╔═╡ ebbcbf01-caa8-49de-8c09-a972b00a0c35
 md"""
-We do not have any measurement uncertainties this time, so we will fit for the standard deviation of the noise, ``\sigma``, as well:
+We do not have any measurement uncertainties this time, so we will fit for the standard deviation of the noise, ``σ``, as well:
 """
 
 # ╔═╡ 45c2b4e6-4e3f-4514-b0f4-a3b45223adc0

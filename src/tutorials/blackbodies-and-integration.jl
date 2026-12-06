@@ -429,7 +429,7 @@ md"""
 
 - Modify the `PowerLawPDF` struct to explicitly use units.
 
-- Derive a relationship between recent star-formation rate and ``H\alpha`` luminosity. In other words, find a value of ``C`` for the function:
+- Derive a relationship between recent star-formation rate and Hα luminosity. In other words, find a value of ``C`` for the function:
 
   ```math
   \text{SFR}\left[\frac{M_⊙}{\text{yr}}\right] =

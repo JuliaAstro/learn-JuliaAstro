@@ -99,7 +99,7 @@ md"""
 
 To compare the kinematic structure of the target, we need to convert from the observed frequency (which must be in a common reference frame; in this case, it already is) to the doppler velocity.
 
-We use the radio convention, ``v = c\,(1 - \nu/\nu_0)``, with the rest frequency ``\nu_0`` of each line. The `with_velocity_axis` function defined at the bottom of this notebook writes this velocity axis into a copy of each cube's header, like spectral-cube's `with_spectral_unit`:
+We use the radio convention, ``v = c\,(1 - ν/ν_0)``, with the rest frequency ``ν_0`` of each line. The `with_velocity_axis` function defined at the bottom of this notebook writes this velocity axis into a copy of each cube's header, like spectral-cube's `with_spectral_unit`:
 """
 
 # ╔═╡ 25f62fe1-2985-4b52-8c9f-56953440ab1d

@@ -154,11 +154,11 @@ SkyCoords.ICRS_TO_GAL
 
 # ╔═╡ 84ea56f6-e90a-4744-8136-f0d35cabfa0b
 md"""
-A proper motion is a rate of change of position *on the sky*, so it lives in the plane tangent to the celestial sphere at the position of the source: the `pm_ra_cosdec` component points along the local "east" direction (increasing longitude), and `pm_dec` along the local "north" direction (increasing latitude). At a spherical position with longitude ``\lambda`` and latitude ``\phi``, these two directions are given by the Cartesian unit vectors:
+A proper motion is a rate of change of position *on the sky*, so it lives in the plane tangent to the celestial sphere at the position of the source: the `pm_ra_cosdec` component points along the local "east" direction (increasing longitude), and `pm_dec` along the local "north" direction (increasing latitude). At a spherical position with longitude ``λ`` and latitude ``ϕ``, these two directions are given by the Cartesian unit vectors:
 
 ```math
-\hat{e}_\mathrm{east} = (-\sin\lambda, \cos\lambda, 0), \quad
-\hat{e}_\mathrm{north} = (-\cos\lambda \sin\phi, -\sin\lambda \sin\phi, \cos\phi)
+\hat{e}_\mathrm{east} = (-\sin λ, \cos λ, 0), \quad
+\hat{e}_\mathrm{north} = (-\cos λ \sin ϕ, -\sin λ \sin ϕ, \cos ϕ)
 ```
 """
 
