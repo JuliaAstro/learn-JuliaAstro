@@ -121,11 +121,9 @@ For the initializations demonstrated above, we assumed that we already had the c
 Look up the ICRS coordinates of `name` in [SIMBAD](https://simbad.u-strasbg.fr/simbad/) and return them as an `ICRSCoords` object.
 """
 function from_name(name)
-    result = execute(
-        TAPService("https://simbad.cfa.harvard.edu/simbad/sim-tap"),
-        "SELECT ra, dec FROM basic JOIN ident ON oidref = oid WHERE id = '$name'";
-        unitful = false,
-    )
+    service = TAPService("https://simbad.cfa.harvard.edu/simbad/sim-tap")
+    query = "SELECT ra, dec FROM basic JOIN ident ON oidref = oid WHERE id = '$name'"
+    result = execute(service, query; unitful = false)
     isempty(result) && error("Could not resolve \"$name\" with SIMBAD")
     obj = only(result)
     return ICRSCoords(deg2rad(obj.ra), deg2rad(obj.dec))
@@ -213,7 +211,8 @@ Running this query requires an internet connection, so we have included the resu
 ngc188_table_all = let
     f = joinpath(@__DIR__, "data", "gaia_results.csv")
     if !isfile(f)
-        CSV.write(f, DataFrame(execute(TAPService(:gaia), adql_query; unitful = false)))
+        query_result = execute(TAPService(:gaia), adql_query; unitful = false)
+        CSV.write(f, DataFrame(query_result))
     end
     CSV.read(f, DataFrame)
 end
