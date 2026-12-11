@@ -397,7 +397,8 @@ a.pluto_home_link {
 }
 
 /* GALLERY */
-/* Rendered on the homepage by _includes/gallery.jlmd and filtered by assets/scripts/gallery.js. */
+/* Rendered on the homepage by _includes/gallery.jlmd and filtered by assets/scripts/gallery.js
+   (sidebar tags and search box). Search matches show a snippet of the matched text over the thumbnail. */
 
 .pp-gallery {
     display: grid;
@@ -423,14 +424,49 @@ a.pluto_home_link {
     background: var(--sidebar-li-hover-bg);
     text-decoration: none;
 }
-.pp-card img,
+.pp-card-thumb {
+    position: relative;
+}
+.pp-card-thumb img,
 .pp-card-placeholder {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
 }
 .pp-card-placeholder {
     background: var(--sidebar-li-active-bg);
+}
+/* The text around a search match, on a translucent band across the bottom of the thumbnail. */
+.pp-card-snippet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    background: color-mix(in srgb, var(--sidebar-bg) 88%, transparent);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    /* At most 3 lines. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+/* `display` above would otherwise override the `hidden` attribute set by the filter. */
+.pp-card-snippet[hidden] {
+    display: none;
+}
+/* Same highlight as the tags in a tutorial's keywords box. */
+.pp-card-snippet mark {
+    background: color-mix(in srgb, var(--jl-info-accent-color) 35%, transparent);
+    color: inherit;
+    border-radius: 2px;
 }
 .pp-card h3 {
     font-size: 1rem;

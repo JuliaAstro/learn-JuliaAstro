@@ -11,4 +11,4 @@ layout: "gallery.jlmd"
 
 These tutorials are heavily inspired by [learn.astropy](https://learn.astropy.org/).
 
-New to Julia? Start with the [Quickstart](quickstart/), or pick a tutorial below. Select one or more tags in the sidebar to filter the list.
+New to Julia? Start with the [Quickstart](quickstart/), or pick a tutorial below. Search, or select tags in the sidebar, to filter the list (tutorials with any of the selected tags are shown).
