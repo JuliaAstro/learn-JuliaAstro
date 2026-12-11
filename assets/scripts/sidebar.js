@@ -17,6 +17,11 @@ window.addEventListener("click", function (e) {
 console.info("zzzz")
 console.info(layout)
 
+// Typing in the search box is not typing in the notebook. On notebook pages, Pluto listens to every
+// keydown on the document, and wiggles its "Edit or run this notebook" button at any typing.
+// (Stopping the event here doesn't stop the input itself, or Enter submitting the search.)
+document.querySelector("#pp-search input").addEventListener("keydown", (e) => e.stopPropagation())
+
 // Every sidebar link is a full page load, which resets the sidebar's own scroll
 // position. Remember it when leaving a page and put it back on the next one.
 const scroll_key = "pages-sidebar-scroll"

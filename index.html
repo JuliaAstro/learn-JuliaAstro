@@ -15,9 +15,8 @@
 <link rel="stylesheet" href="./assets/styles/layout.css" type="text/css" />
 <script src="./assets/scripts/sidebar.js" type="module" defer blocking="render"></script>
 
+<!-- The search index for the homepage gallery (see assets/scripts/gallery.js). -->
 <link rel="pp-search-data" href="./pp_search_data.json" />
-<script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js" integrity="sha256-DFDZACuFeAqEKv/7Vnu1Tt5ALa58bcWZegGGFNgET8g=" crossorigin="anonymous" defer></script>
-<script src="./assets/scripts/search.js" type="module" defer></script>
 
 <script type="importmap">{"imports":{"aVc6E":"./firebase-firestore.7f842f36.js","bEDS4":"./firebase-app.b603aaa4.js"}}</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JuliaPluto/Pluto.jl@1.1.0/frontend-dist/editor.c7bb3e0f.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JuliaPluto/Pluto.jl@1.1.0/frontend-dist/editor.9a2507c4.css"><script type="module" src="https://cdn.jsdelivr.net/gh/JuliaPluto/Pluto.jl@1.1.0/frontend-dist/frontend.fde26c1f.js"></script>
     <meta name="viewport" content="width=device-width">
@@ -88,9 +87,11 @@ window.pluto_recording_audio_url = undefined;
 <span> learn.<br>JuliaAstro</span></a>
         </li>
                 <li>
+            <!-- On the homepage, gallery.js filters the gallery as you type. Elsewhere, Enter opens the
+                 homepage filtered by the query (a plain GET to /?q=...). -->
             <div class="search-bar">
-                <form action="./search" method="GET">
-                    <input type="search" name="q" placeholder="Search..." style="width: 100%">
+                <form id="pp-search" role="search" action="./" method="GET">
+                    <input type="search" name="q" placeholder="Search..." autocomplete="off" aria-label="Search tutorials" style="width: 100%">
                 </form>
             </div>
         </li>
@@ -156,72 +157,135 @@ window.pluto_recording_audio_url = undefined;
 <h1 id="learnjuliaastro-tutorials"><a href="#learnjuliaastro-tutorials" class="anchor"></a><code>learn.JuliaAstro</code> Tutorials</h1>
 <p>⚠️ This site is still under construction. Expect to see more updates! ⚠️</p>
 <p>These tutorials are heavily inspired by <a href="https://learn.astropy.org/">learn.astropy</a>.</p>
-<p>New to Julia? Start with the <a href="quickstart/">Quickstart</a>, or pick a tutorial below. Select one or more tags in the sidebar to filter the list.</p>
+<p>New to Julia? Start with the <a href="quickstart/">Quickstart</a>, or pick a tutorial below. Search, or select tags in the sidebar, to filter the list (tutorials with any of the selected tags are shown).</p>
 
-<p class="pp-gallery-empty" hidden>No tutorial has all of the selected tags.</p>
+<p class="pp-gallery-empty" hidden>No tutorials match the selected tags and search.</p>
 <div class="pp-gallery">
-<a class="pp-card" href='./tutorials/asdf/' title='View and manipulate data from ASDF files.' data-tags='file I/O,ASDF'>
+<a class="pp-card" href='./tutorials/asdf/' title='View and manipulate data from ASDF files.' data-url='tutorials/asdf/' data-tags='file I/O,ASDF'>
+    <div class="pp-card-thumb">
     <img src='./assets/asdf.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>ASDF files</h3>
-</a><a class="pp-card" href='./tutorials/1_coordinates-intro/' title='TODO' data-tags='coordinates,Gaia,scatter plots,colorbars'>
+</a><a class="pp-card" href='./tutorials/1_coordinates-intro/' title='TODO' data-url='tutorials/1_coordinates-intro/' data-tags='coordinates,Gaia,scatter plots,colorbars'>
+    <div class="pp-card-thumb">
     <img src='./assets/1_coordinates-intro.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Astronomical Coordinates 1: Getting Started with SkyCoords.jl</h3>
-</a><a class="pp-card" href='./tutorials/2_coordinates-transforms/' title='Transform astronomical coordinates between frames with SkyCoords.jl: component formats, representations, and transformations from ICRS to Galactic and altitude-azimuth coordinates.' data-tags='coordinates,scatter plots,line plots,colorbars'>
+</a><a class="pp-card" href='./tutorials/2_coordinates-transforms/' title='Transform astronomical coordinates between frames with SkyCoords.jl: component formats, representations, and transformations from ICRS to Galactic and altitude-azimuth coordinates.' data-url='tutorials/2_coordinates-transforms/' data-tags='coordinates,scatter plots,line plots,colorbars'>
+    <div class="pp-card-thumb">
     <img src='./assets/2_coordinates-transforms.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Astronomical Coordinates 2: Transforming Coordinate Systems and Representations</h3>
-</a><a class="pp-card" href='./tutorials/3_coordinates-velocities/' title='Represent and transform velocity data alongside sky coordinates in Julia, and use proper motions to predict the past position of a fast-moving star on a DSS image.' data-tags='coordinates,Gaia,scatter plots,images,colorbars'>
+</a><a class="pp-card" href='./tutorials/3_coordinates-velocities/' title='Represent and transform velocity data alongside sky coordinates in Julia, and use proper motions to predict the past position of a fast-moving star on a DSS image.' data-url='tutorials/3_coordinates-velocities/' data-tags='coordinates,Gaia,scatter plots,images,colorbars'>
+    <div class="pp-card-thumb">
     <img src='./assets/3_coordinates-velocities.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Astronomical Coordinates 3: Working with Velocity Data</h3>
-</a><a class="pp-card" href='./tutorials/4_coordinates-crossmatch/' title='Retrieve the 2MASS catalog from VizieR over TAP, cross-match it against Gaia-selected members of NGC 188, and build color–magnitude diagrams from the matched photometry.' data-tags='coordinates,Gaia,scatter plots,histograms'>
+</a><a class="pp-card" href='./tutorials/4_coordinates-crossmatch/' title='Retrieve the 2MASS catalog from VizieR over TAP, cross-match it against Gaia-selected members of NGC 188, and build color–magnitude diagrams from the matched photometry.' data-url='tutorials/4_coordinates-crossmatch/' data-tags='coordinates,Gaia,scatter plots,histograms'>
+    <div class="pp-card-thumb">
     <img src='./assets/4_coordinates-crossmatch.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Astronomical Coordinates 4: Cross-matching Catalogs</h3>
-</a><a class="pp-card" href='./tutorials/cosmo-redshift/' title='Work with units in astrophysical calculations.' data-tags='cosmology,physics,units,line plots'>
+</a><a class="pp-card" href='./tutorials/cosmo-redshift/' title='Work with units in astrophysical calculations.' data-url='tutorials/cosmo-redshift/' data-tags='cosmology,physics,units,line plots'>
+    <div class="pp-card-thumb">
     <img src='./assets/redshift-and-age.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Cosmological redshift and age</h3>
-</a><a class="pp-card" href='./tutorials/spectral-cube-reproject/' title='Put two spectral cubes observed at different frequencies onto a common spectral and spatial grid with matching resolution' data-tags='spectroscopy,radio astronomy,query,units,images,stairs,colorbars'>
+</a><a class="pp-card" href='./tutorials/spectral-cube-reproject/' title='Put two spectral cubes observed at different frequencies onto a common spectral and spatial grid with matching resolution' data-url='tutorials/spectral-cube-reproject/' data-tags='spectroscopy,radio astronomy,query,units,images,stairs,colorbars'>
+    <div class="pp-card-thumb">
     <img src='./assets/spectral_cube_reproject.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Cube Reprojection Tutorial</h3>
-</a><a class="pp-card" href='./tutorials/dust-extinction/' title='Analyzing dust extinction.' data-tags='extinction,units,photometry,physics,observational astronomy,scatter plots,line plots'>
+</a><a class="pp-card" href='./tutorials/dust-extinction/' title='Analyzing dust extinction.' data-url='tutorials/dust-extinction/' data-tags='extinction,units,photometry,physics,observational astronomy,scatter plots,line plots'>
+    <div class="pp-card-thumb">
     <img src='./assets/dust-extinction.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Dust extinction</h3>
-</a><a class="pp-card" href='./tutorials/PV_diagrams/' title='Extract and visualize position-velocity (PV) diagrams from spectral cube data' data-tags='spectroscopy,radio astronomy,coordinates,FITS,units,images,heatmaps,colorbars'>
+</a><a class="pp-card" href='./tutorials/PV_diagrams/' title='Extract and visualize position-velocity (PV) diagrams from spectral cube data' data-url='tutorials/PV_diagrams/' data-tags='spectroscopy,radio astronomy,coordinates,FITS,units,images,heatmaps,colorbars'>
+    <div class="pp-card-thumb">
     <img src='./assets/pv_diagram.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Extracting and Plotting Position-Velocity Diagrams</h3>
-</a><a class="pp-card" href='./tutorials/fits-cubes/' title='View and manipulate FITS cubes' data-tags='file I/O,FITS,images,contours,line plots,colorbars,data cubes,radio astronomy,WCS'>
+</a><a class="pp-card" href='./tutorials/fits-cubes/' title='View and manipulate FITS cubes' data-url='tutorials/fits-cubes/' data-tags='file I/O,FITS,images,contours,line plots,colorbars,data cubes,radio astronomy,WCS'>
+    <div class="pp-card-thumb">
     <img src='./assets/fits-cubes.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>FITS cubes</h3>
-</a><a class="pp-card" href='./tutorials/fits-images/' title='View and manipulate data from FITS images.' data-tags='file I/O,FITS,images,histograms,colorbars'>
+</a><a class="pp-card" href='./tutorials/fits-images/' title='View and manipulate data from FITS images.' data-url='tutorials/fits-images/' data-tags='file I/O,FITS,images,histograms,colorbars'>
+    <div class="pp-card-thumb">
     <img src='./assets/fits-images.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>FITS images</h3>
-</a><a class="pp-card" href='./tutorials/fits-tables/' title='View and manipulate data from FITS tables.' data-tags='file I/O,FITS,tables,histograms'>
+</a><a class="pp-card" href='./tutorials/fits-tables/' title='View and manipulate data from FITS tables.' data-url='tutorials/fits-tables/' data-tags='file I/O,FITS,tables,histograms'>
+    <div class="pp-card-thumb">
     <img src='./assets/fits-table.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>FITS tables</h3>
-</a><a class="pp-card" href='./tutorials/1_models-linear/' title='Make simple fits to your data.' data-tags='models,astrostatistics,query,line plots,errorbars,scatter plots,optimization,uncertainty bands'>
+</a><a class="pp-card" href='./tutorials/1_models-linear/' title='Make simple fits to your data.' data-url='tutorials/1_models-linear/' data-tags='models,astrostatistics,query,line plots,errorbars,scatter plots,optimization,uncertainty bands'>
+    <div class="pp-card-thumb">
     <img src='./assets/linear-model-fitting.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Modeling 1: Linear model fitting</h3>
-</a><a class="pp-card" href='./tutorials/2_model-user-defined/' title='Explore more complex data-fitting techniques.' data-tags='models,astrostatistics,query,line plots'>
+</a><a class="pp-card" href='./tutorials/2_model-user-defined/' title='Explore more complex data-fitting techniques.' data-url='tutorials/2_model-user-defined/' data-tags='models,astrostatistics,query,line plots'>
+    <div class="pp-card-thumb">
     <img src='./assets/2_model-user-defined.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Modeling 2: Create a User Defined Model</h3>
-</a><a class="pp-card" href='./tutorials/3_models-bayesian/' title='Estimate the full uncertainty in your fitted parameters.' data-tags='models,astrostatistics,Bayesian,MCMC,query,scatter plots,errorbars,line plots,corner plots'>
+</a><a class="pp-card" href='./tutorials/3_models-bayesian/' title='Estimate the full uncertainty in your fitted parameters.' data-url='tutorials/3_models-bayesian/' data-tags='models,astrostatistics,Bayesian,MCMC,query,scatter plots,errorbars,line plots,corner plots'>
+    <div class="pp-card-thumb">
     <img src='./assets/3_models-bayesian.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Modeling 3: Bayesian model fitting</h3>
-</a><a class="pp-card" href='./tutorials/1_spectroscopic-trace/' title='Derive a spectroscopic trace model and extract a 1D spectrum.' data-tags='spectroscopy,plots'>
+</a><a class="pp-card" href='./tutorials/1_spectroscopic-trace/' title='Derive a spectroscopic trace model and extract a 1D spectrum.' data-url='tutorials/1_spectroscopic-trace/' data-tags='spectroscopy,plots'>
+    <div class="pp-card-thumb">
     <img src='./assets/1_spectroscopic-trace.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Spectroscopic Data Reduction Part 1: Tracing</h3>
-</a><a class="pp-card" href='./tutorials/spectroscopy-sdss/' title='Explore common tasks used for analyzing SDSS spectroscopic data' data-tags='spectroscopy,FITS,units,extinction,cosmology,line plots,SDSS,uncertainty bands'>
+</a><a class="pp-card" href='./tutorials/spectroscopy-sdss/' title='Explore common tasks used for analyzing SDSS spectroscopic data' data-url='tutorials/spectroscopy-sdss/' data-tags='spectroscopy,FITS,units,extinction,cosmology,line plots,SDSS,uncertainty bands'>
+    <div class="pp-card-thumb">
     <img src='./assets/spec-SDSS.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Spectroscopy with SDSS</h3>
-</a><a class="pp-card" href='./tutorials/models-synthetic_images/' title='Give simulated radio data sky coordinates, convolve it with a telescope PSF, and plot its polarization.' data-tags='modeling,convolution,coordinates,WCS,FITS,radio astronomy,plotting,colorbar'>
+</a><a class="pp-card" href='./tutorials/models-synthetic_images/' title='Give simulated radio data sky coordinates, convolve it with a telescope PSF, and plot its polarization.' data-url='tutorials/models-synthetic_images/' data-tags='modeling,convolution,coordinates,WCS,FITS,radio astronomy,plotting,colorbar'>
+    <div class="pp-card-thumb">
     <img src='./assets/models-synthetic_images.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Synthetic Images from simulated data</h3>
-</a><a class="pp-card" href='./tutorials/units/' title='Work with units in astrophysical calculations.' data-tags='units,histograms,radio astronomy,data cubes'>
+</a><a class="pp-card" href='./tutorials/units/' title='Work with units in astrophysical calculations.' data-url='tutorials/units/' data-tags='units,histograms,radio astronomy,data cubes'>
+    <div class="pp-card-thumb">
     <img src='./assets/units.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Unit handling</h3>
-</a><a class="pp-card" href='./tutorials/blackbodies-and-integration/' title='Integrate the Planck function with the trapezoid rule and a stellar initial mass function with Gaussian quadrature, keeping track of units along the way.' data-tags='units,integration,modeling,astrostatistics,physics,LaTeX,line plots'>
+</a><a class="pp-card" href='./tutorials/blackbodies-and-integration/' title='Integrate the Planck function with the trapezoid rule and a stellar initial mass function with Gaussian quadrature, keeping track of units along the way.' data-url='tutorials/blackbodies-and-integration/' data-tags='units,integration,modeling,astrostatistics,physics,LaTeX,line plots'>
+    <div class="pp-card-thumb">
     <img src='./assets/blackbodies-and-integration.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Units and integration</h3>
-</a><a class="pp-card" href='./tutorials/wcs-coords/' title='Work with images containing WCS information.' data-tags='WCS,coordinates,units,file I/O,images,colorbars'>
+</a><a class="pp-card" href='./tutorials/wcs-coords/' title='Work with images containing WCS information.' data-url='tutorials/wcs-coords/' data-tags='WCS,coordinates,units,file I/O,images,colorbars'>
+    <div class="pp-card-thumb">
     <img src='./assets/wcs-coords.png' alt='' loading='lazy'>
+    <p class="pp-card-snippet" hidden></p>
+    </div>
     <h3>Working with Celestial Coordinates in WCS 1</h3>
 </a>
 </div>
