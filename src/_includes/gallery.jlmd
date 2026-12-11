@@ -8,11 +8,11 @@ layout: "layout.jlhtml"
 <main>
 $(content)
 $(let
-    # The same tutorials whose tags are listed in the sidebar (the sidebar tag links filter this gallery).
+    # The same tutorials whose tags are listed in the sidebar (the sidebar's tag links and search box filter this gallery).
     sidebar_data = Base.include(@__MODULE__, joinpath(@__DIR__, "..", "sidebar data.jl"))
 
     @htl("""
-    <p class="pp-gallery-empty" hidden>No tutorial has all of the selected tags.</p>
+    <p class="pp-gallery-empty" hidden>No tutorials match the selected tags and search.</p>
     <div class="pp-gallery">
     $([
         let
@@ -23,8 +23,13 @@ $(let
             # Site-absolute images (`/assets/...`) need the root prefix to also work in PR previews.
             image_src = isnothing(image) || !startswith(image, "/") ? image : root_url * image
 
-            @htl("""<a class="pp-card" href=$(root_url * "/" * p.url) title=$(desc) data-tags=$(join(get(frontmatter, "tags", String[]), ","))>
+            # `data-url` matches the page's `url` in pp_search_data.json. gallery.js fills the snippet
+            # (the text around a search match), which sits over the bottom of the thumbnail.
+            @htl("""<a class="pp-card" href=$(root_url * "/" * p.url) title=$(desc) data-url=$(p.url) data-tags=$(join(get(frontmatter, "tags", String[]), ","))>
+                <div class="pp-card-thumb">
                 $(isnothing(image_src) ? @htl("<div class='pp-card-placeholder'></div>") : @htl("<img src=$(image_src) alt='' loading='lazy'>"))
+                <p class="pp-card-snippet" hidden></p>
+                </div>
                 <h3>$(name)</h3>
             </a>""")
         end for p in sidebar_data["tutorials"]
