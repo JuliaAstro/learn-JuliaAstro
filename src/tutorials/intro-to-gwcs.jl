@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.1.0
+# v1.1.1
 
 #> [frontmatter]
 #> tags = ["WCS", "ASDF", "file I/O", "spectroscopy", "JWST", "heatmaps", "colorbars"]

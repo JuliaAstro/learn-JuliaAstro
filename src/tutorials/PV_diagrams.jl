@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.1.0
+# v1.1.1
 
 #> [frontmatter]
 #> tags = ["spectroscopy", "radio astronomy", "coordinates", "FITS", "units", "images", "heatmaps", "colorbars"]

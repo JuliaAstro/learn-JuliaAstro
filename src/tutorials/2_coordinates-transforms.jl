@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.1.0
+# v1.1.1
 
 #> [frontmatter]
 #> tags = ["coordinates", "scatter plots", "line plots", "colorbars"]
