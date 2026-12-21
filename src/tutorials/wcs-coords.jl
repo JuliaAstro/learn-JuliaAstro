@@ -112,7 +112,7 @@ In this example, we define two coordinate axes with:
 - A reference location of (RA,DEC) = (337.52, -20.83), as defined by the **CRVALn** keys
 - The pixel at coordinate value (1,1) as the reference location (**CRPIXn** keys)
 - Units of degrees (**CUNITn = "deg"**)
-- Pixel sizes of 1 x 1 arcsec (**CDELTn = 0.002778** in degrees)
+- Pixel sizes of 1 × 1 arcsec (**CDELTn = 0.002778** in degrees)
 """
 
 # ╔═╡ c0047c6e-28c1-41e7-861e-12e7bd4a7062

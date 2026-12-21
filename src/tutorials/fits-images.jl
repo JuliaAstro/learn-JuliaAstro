@@ -100,7 +100,7 @@ Here is some information about our image:
 """
 
 # ╔═╡ d413263f-8896-4060-bc6a-e849ef683a19
-size(img) # NAXIS1 x NAXIS2 dimension
+size(img) # NAXIS1 × NAXIS2 dimension
 
 # ╔═╡ 798590cd-b1c9-44d7-90b7-71d470abce5a
 eltype(img) # Data type of each pixel in our image
