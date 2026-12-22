@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.1.1
+# v1.1.2
 
 #> [frontmatter]
 #> tags = ["file I/O", "FITS", "tables", "histograms"]

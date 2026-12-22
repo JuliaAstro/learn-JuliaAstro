@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v1.1.1
+# v1.1.2
 
 #> [frontmatter]
 #> tags = ["units", "integration", "modeling", "astrostatistics", "physics", "LaTeX", "line plots"]
